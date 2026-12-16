@@ -6,20 +6,20 @@ reproducible Nix flake dev environment.
 
 ## Layout
 
-| Path | Contents |
-|---|---|
-| `hello_world/`, `hello_cargo/`, `guessing_game/` | Projects from the book, by chapter |
-| `rustlings/` | Rustlings exercises and my solutions |
-| `flake.nix`, `flake.lock` | Dev shell: cargo, rustc, clippy, rustfmt, rust-analyzer, rustlings |
-| `.envrc` | direnv hook (`use flake`) |
+| Path                                             | Contents                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------ |
+| `hello_world/`, `hello_cargo/`, `guessing_game/` | Projects from the book, by chapter                                 |
+| `rustlings/`                                     | Rustlings exercises and my solutions                               |
+| `flake.nix`, `flake.lock`                        | Dev shell: cargo, rustc, clippy, rustfmt, rust-analyzer, rustlings |
+| `.envrc`                                         | direnv hook (`use flake`)                                          |
 
 ## Setup
 
 Requires [Nix](https://nixos.org/download) with flakes enabled. direnv is optional.
 
 ```sh
-git clone https://github.com/007HSingh/rust_book_and_rustlings.git
-cd rust_book_and_rustlings
+git clone https://github.com/007HSingh/rust_learning.git
+cd rust_learning
 nix develop        # or: direnv allow
 ```
 
