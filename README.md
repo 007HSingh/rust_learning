@@ -33,7 +33,8 @@ rustlings          # start or resume the exercises
 ## Progress
 
 - [x] Ch 1: Getting Started
-- [ ] Ch 2: Guessing Game
+- [x] Ch 2: Programming a Guessing Game
+- [x] Ch 3: Common Programming Concepts
 - [x] Rustlings: intro, variables
 
 ## Commit style
