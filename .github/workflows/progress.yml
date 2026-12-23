@@ -1,0 +1,40 @@
+name: Rustlings progress
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rustlings/**"
+      - "scripts/progress.py"
+      - ".github/workflows/progress.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rustlings-progress
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+
+      - name: Check exercises and update README
+        run: python3 scripts/progress.py
+
+      - name: Commit if progress changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs(rustlings): update progress" README.md
+          git push
